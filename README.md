@@ -24,20 +24,20 @@
   - Key Repeat to Fast
   - Delay Until Repeat to Short
   - "Modifier Keys" > Caps Lock to Control
-  - "Modifier Keys" > Global to Control
-  - Input Source > Add Japanese and disable カタカタ
+  - "Modifier Keys" > Globe key to Control
+  - Input Source > Add Japanese and disable カタカナ
   - Input Source > Disable Live Conversion
 - Trackpad
   - Disable "Look up & data detectors"
   - Enable "Tap to click"
   - "More Gestures" > Disable "Notification Center"
 - Display
-  - Disbale "Automatically adjust brightness"
+  - Disable "Automatically adjust brightness"
   - "Night Shift" 4:00 to 3:59 and "More Warm"
 - Disable screen saver if you want
-  - Create autometor application with `caffeinate -d -i -u -s &` as shell running
+  - Create an Automator application that runs `caffeinate -d -i -u -s &`
   - Add the app to Login Item
 
 ## Dump
 
-Run `brew bundle dump --force --file=./Brewfile`
+Run `brew bundle dump --force --file=./Brewfile` from the dotfiles directory.

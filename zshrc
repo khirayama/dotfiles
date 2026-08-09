@@ -36,7 +36,7 @@ alias lla='ls -al'
 alias t='tree'
 alias v='vim'
 alias update='brew update && brew upgrade && brew cleanup -s'
-alias dump='brew update && rm Brewfile && brew bundle dump'
+alias dump='brew bundle dump --force --file="$PWD/Brewfile"'
 
 alias ni='npm install'
 alias ns='npm start'
@@ -62,12 +62,9 @@ alias gst='git stash'
 alias gstl='git stash list'
 alias gstp='git stash pop'
 alias gstd='git stash drop'
-alias grm='git rm $(git ls-files --deleted)'
 alias gg='git grep -n -i'
 alias gge='git grep -n -i -e'
 alias grp='git remote prune'
-alias gbd='git branch --merged | grep -v "*" | xargs -I % git branch -d %'
-alias cop='copilot --allow-all'
 
 # Java for Android/Gradle
 if [[ -d "/Applications/Android Studio.app/Contents/jbr/Contents/Home" ]]; then

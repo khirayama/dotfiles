@@ -1,23 +1,8 @@
 [user]
 	name = Kotaro Hirayama
 	email = just.do.it.my.life@gmail.com
-[filter "media"]
-	required = true
-	clean = git media clean %f
-	smudge = git media smudge %f
 [core]
-	excludesfile = ~/.gitignore_global
 	precomposeUnicode = true
-[difftool "sourcetree"]
-	cmd = opendiff \"$LOCAL\" \"$REMOTE\"
-	path =
-[mergetool "sourcetree"]
-	cmd = /Applications/SourceTree.app/Contents/Resources/opendiff-w.sh \"$LOCAL\" \"$REMOTE\" -ancestor \"$BASE\" -merge \"$MERGED\"
-	trustExitCode = true
-[filter "hawser"]
-	clean = git hawser clean %f
-	smudge = git hawser smudge %f
-	required = true
 [color]
 	ui = true
 [alias]
