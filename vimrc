@@ -94,3 +94,18 @@ let g:prettier#filetype_ignore = ['markdown']
 
 " --- statusline ---
 set statusline=%f\ L:%l/%L\ E:%{lsp#get_buffer_diagnostics_counts().error}\ W:%{lsp#get_buffer_diagnostics_counts().warning}\ I:%{lsp#get_buffer_diagnostics_counts().information}\ H:%{lsp#get_buffer_diagnostics_counts().hint}
+
+if !empty($SSH_TTY) || !empty($HERDR_ENV)
+  let g:osc52_force_avail = 1
+  let g:osc52_disable_paste = 1
+  packadd! osc52
+
+  autocmd VimEnter * ++once set clipmethod=osc52 clipboard=
+
+  augroup Osc52Yank
+    autocmd!
+    autocmd TextYankPost * if v:event.operator ==# 'y'
+      \ | call setreg('+', v:event.regcontents, v:event.regtype)
+      \ | endif
+  augroup END
+endif
