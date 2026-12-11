@@ -73,5 +73,39 @@ if [[ -d "/Applications/Xcode.app/Contents/Developer" ]]; then
   export DEVELOPER_DIR="/Applications/Xcode.app/Contents/Developer"
 fi
 if [[ -d "$HOME/.lmstudio/bin" ]]; then
-  export PATH="$PATH:$HOME/.lmstudio/bin"
+  path+=("$HOME/.lmstudio/bin")
 fi
+
+# Machine-local settings and secrets (not tracked)
+[[ -f "$HOME/.zshrc.local" ]] && source "$HOME/.zshrc.local"
+
+# OpenCode Go. Keys live in ~/.zshrc.local: OPENCODE_GO_CLAUDE_TOKEN, OPENCODE_GO_CODEX_KEY
+claude-go() {
+  ANTHROPIC_AUTH_TOKEN="$OPENCODE_GO_CLAUDE_TOKEN" \
+  claude --settings '{
+    "disableClaudeAiConnectors": true,
+    "env": {
+      "ANTHROPIC_BASE_URL": "https://opencode.ai/inference/go/anthropic",
+      "ANTHROPIC_DEFAULT_OPUS_MODEL": "deepseek-v4.1-flash",
+      "ANTHROPIC_DEFAULT_SONNET_MODEL": "deepseek-v4.1-flash",
+      "ANTHROPIC_DEFAULT_HAIKU_MODEL": "deepseek-v4.1-flash",
+      "CLAUDE_CODE_MAX_CONTEXT_TOKENS": "1000000",
+      "CLAUDE_CODE_AUTO_MODE_SERVER": "0"
+    }
+  }' --model deepseek-v4.1-flash "$@"
+}
+
+codex-go() {
+  OPENCODE_API_KEY="$OPENCODE_GO_CODEX_KEY" \
+  codex \
+    -c 'model_providers.opencode-go={
+      name = "OpenCode Go",
+      base_url = "https://opencode.ai/inference/go/openai/v1",
+      env_key = "OPENCODE_API_KEY",
+      wire_api = "responses"
+    }' \
+    -c 'model_provider="opencode-go"' \
+    -c 'model_reasoning_effort="high"' \
+    -m deepseek-v4.1-flash \
+    "$@"
+}
