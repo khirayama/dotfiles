@@ -40,10 +40,9 @@ nmap <C-k> <C-w>k
 nmap <C-l> <C-w>l
 nmap <C-h> <C-w>h
 nmap <C-n> <C-w>>
-nmap <C-m> <C-w><
+nmap <C-p> <C-w><
 
 colorscheme codedark
-filetype plugin indent on
 
 " --- fzf ---
 command! -bang -nargs=* GGrep call fzf#vim#grep('git grep --line-number '.shellescape(<q-args>), 0)
@@ -76,7 +75,8 @@ let g:lsp_diagnostics_float_delay = 200
 let g:lsp_diagnostics_virtual_text_enabled = 0
 let g:lsp_document_code_action_signs_enabled = 0
 nnoremap <C-]> :LspNextDiagnostic<CR>
-nnoremap <C-[> :LspPreviousDiagnostic<CR>
+nnoremap ]d :LspNextDiagnostic<CR>
+nnoremap [d :LspPreviousDiagnostic<CR>
 highlight link LspErrorHighlight Error
 highlight link LspWarningHighlight Error
 highlight link LspInformationHighlight Error
