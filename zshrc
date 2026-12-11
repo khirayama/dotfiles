@@ -1,29 +1,21 @@
 export LANG="${LANG:-ja_JP.UTF-8}"
-
-# Homebrew
-if command -v brew >/dev/null 2>&1; then
-  eval "$(brew shellenv)"
-fi
+typeset -U path
 
 zstyle ':completion:*' matcher-list 'm:{a-zA-Z}={A-Za-z}'
 autoload -Uz compinit
-if [[ -n ${ZDOTDIR:-$HOME}/.zcompdump(#qN.mh+24) ]]; then
-  compinit
-else
-  compinit -C
-fi
+compinit
 
-autoload -Uz vcs_info
+autoload -Uz vcs_info add-zsh-hook
 setopt prompt_subst
 zstyle ':vcs_info:*' formats '%s][* %F{yellow}%b%f'
-precmd() { vcs_info }
+add-zsh-hook precmd vcs_info
 PROMPT='[${vcs_info_msg_0_}]:%~/%f '
 
 export EDITOR=vim
 setopt auto_cd
 setopt nobeep
 
-export PATH="$HOME/.local/bin:/opt/homebrew/share/git-core/contrib/diff-highlight:$PATH"
+path=("$HOME/.local/bin" /opt/homebrew/share/git-core/contrib/diff-highlight $path)
 
 # Node version manager (fnm)
 if command -v fnm >/dev/null 2>&1; then
@@ -69,11 +61,11 @@ alias grp='git remote prune'
 # Java for Android/Gradle
 if [[ -d "/Applications/Android Studio.app/Contents/jbr/Contents/Home" ]]; then
   export JAVA_HOME="/Applications/Android Studio.app/Contents/jbr/Contents/Home"
-  export PATH="$JAVA_HOME/bin:$PATH"
+  path=("$JAVA_HOME/bin" $path)
 fi
 export ANDROID_HOME="$HOME/Library/Android/sdk"
 if [[ -d "$ANDROID_HOME" ]]; then
-  export PATH="$PATH:$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$ANDROID_HOME/cmdline-tools/latest/bin"
+  path+=("$ANDROID_HOME/platform-tools" "$ANDROID_HOME/emulator" "$ANDROID_HOME/cmdline-tools/latest/bin")
 fi
 
 # iOS Dev
