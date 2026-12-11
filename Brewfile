@@ -14,6 +14,8 @@ brew "go"
 brew "herdr"
 # Handy way to save and run project-specific commands
 brew "just"
+# Deep clean and optimize your Mac
+brew "mole"
 # Search tool like grep and The Silver Searcher
 brew "ripgrep"
 # CLI proxy to minimize LLM token consumption
