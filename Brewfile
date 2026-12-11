@@ -1,16 +1,19 @@
 tap "anomalyco/tap"
+tap "penso/tap"
 # Tool for emulating mouse and keyboard events
 brew "cliclick"
 # Fast and simple Node.js version manager
 brew "fnm"
+# GitHub command-line tool
+brew "gh"
 # Distributed revision control system
 brew "git"
+# Open source programming language to build simple/reliable/efficient software
+brew "go"
 # Agent multiplexer that lives in your terminal
 brew "herdr"
 # Handy way to save and run project-specific commands
 brew "just"
-# General-purpose speech recognition model
-brew "openai-whisper"
 # Search tool like grep and The Silver Searcher
 brew "ripgrep"
 # CLI proxy to minimize LLM token consumption
@@ -23,11 +26,16 @@ brew "uv"
 brew "vim"
 # Generate your Xcode project from a spec file and your folder structure
 brew "xcodegen"
-# The AI coding agent built for the terminal.
-brew "anomalyco/tap/opencode", trusted: true
+# Programming language designed for robustness, optimality, and clarity
+brew "zig"
+# OpenCode V2 - the AI coding agent for the terminal
+brew "anomalyco/tap/opencode-v2", trusted: true
 # Web browser
 cask "google-chrome"
+# Sheprd native workspace for coding agents and terminals
+cask "penso/tap/herdr-gpui", trusted: true
 # Tool to control external monitor brightness & volume
 cask "monitorcontrol"
 npm "@openai/codex"
+npm "bun"
 npm "firebase-tools"
