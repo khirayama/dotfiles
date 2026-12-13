@@ -15,6 +15,7 @@ brew "go"
 # Agent multiplexer that lives in your terminal
 brew "herdr"
 # Handy way to save and run project-specific commands
+brew "jq"
 brew "just"
 # Deep clean and optimize your Mac
 brew "mole"

@@ -31,6 +31,7 @@ link_agent_config() {
 link_agent_config "$DOTFILES_DIR/claude/CLAUDE.md" "$HOME/.claude/CLAUDE.md"
 link_agent_config "$DOTFILES_DIR/claude/RTK.md" "$HOME/.claude/RTK.md"
 link_agent_config "$DOTFILES_DIR/claude/settings.json" "$HOME/.claude/settings.json"
+link_agent_config "$DOTFILES_DIR/claude/statusline-command.sh" "$HOME/.claude/statusline-command.sh"
 link_agent_config "$DOTFILES_DIR/claude/rules/pstack-models.md" "$HOME/.claude/rules/pstack-models.md"
 link_agent_config "$DOTFILES_DIR/codex/AGENTS.md" "$HOME/.codex/AGENTS.md"
 link_agent_config "$DOTFILES_DIR/codex/config.toml" "$HOME/.codex/config.toml"

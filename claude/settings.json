@@ -14,6 +14,10 @@
     }
   },
   "language": "Japanese",
+  "statusLine": {
+    "type": "command",
+    "command": "sh \"$HOME/.claude/statusline-command.sh\""
+  },
   "effortLevel": "high",
   "modelSettings": {
     "claude-haiku-5-5": {
