@@ -109,3 +109,7 @@ codex-go() {
     -m deepseek-v4.1-flash \
     "$@"
 }
+
+
+# Added by Antigravity CLI installer
+export PATH="/Users/khirayama/.local/bin:$PATH"

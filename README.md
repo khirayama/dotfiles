@@ -6,10 +6,13 @@
 - Install Homebrew
   - https://brew.sh/index_ja
 - Run `sh setup.sh`
-  - Link the shell, Vim, Git, and Herdr configuration files.
+  - Link the shell, Vim, Git, Herdr, and Ghostty configuration files.
   - Install Node (LTS via fnm, unless a default is already set), the Brewfile packages, and Vim plugins.
+  - Brewfile includes Ghostty, Claude Code, Codex (npm), and Cloudflare CLI (`cf`).
+- Install Antigravity CLI (`agy`) manually with its official installer (not in Homebrew). It installs to `~/.local/bin`.
 - Apply macOS preferences
   - Run `sh macos.sh`, then log out and back in
+  - Sets: Japanese Live Conversion off, Dock auto-hide on, Caps Lock to Control, key repeat, trackpad tap-to-click, Finder view, Stage Manager off, clock seconds.
 - For a Mac that runs 24/7 (e.g. Mac mini)
   - Run `sh server.sh` (disable sleep, restart after power failure, enable Remote Login)
 - Set up GitHub

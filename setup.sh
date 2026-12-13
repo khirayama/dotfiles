@@ -11,11 +11,12 @@ fi
 export PATH="/opt/homebrew/bin:/opt/homebrew/sbin:$PATH"
 
 # Dotfiles
-mkdir -p "$HOME/.config/herdr"
+mkdir -p "$HOME/.config/herdr" "$HOME/.config/ghostty"
 ln -sf "$DOTFILES_DIR/zshrc" "$HOME/.zshrc"
 ln -sf "$DOTFILES_DIR/vimrc" "$HOME/.vimrc"
 ln -sf "$DOTFILES_DIR/gitconfig" "$HOME/.gitconfig"
 ln -sf "$DOTFILES_DIR/herdr/config.toml" "$HOME/.config/herdr/config.toml"
+ln -sf "$DOTFILES_DIR/ghostty/config" "$HOME/.config/ghostty/config"
 echo "Dotfiles linked from $DOTFILES_DIR"
 
 # Node (the Brewfile's npm packages and vim-prettier need it). Keeps an existing default.
