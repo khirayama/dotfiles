@@ -2,6 +2,8 @@ export LANG="${LANG:-ja_JP.UTF-8}"
 typeset -U path
 
 zstyle ':completion:*' matcher-list 'm:{a-zA-Z}={A-Za-z}'
+# Homebrew の補完（just など）を読めるようにする。brew shellenv を通らないシェル（ssh など）でも効く
+[[ -d /opt/homebrew/share/zsh/site-functions ]] && fpath=(/opt/homebrew/share/zsh/site-functions $fpath)
 autoload -Uz compinit
 compinit
 
