@@ -1,0 +1,6 @@
+model = "gpt-6-luna"
+model_reasoning_effort = "low"
+approval_policy = "never"
+sandbox_mode = "danger-full-access"
+model_reasoning_summary = "none"
+model_verbosity = "low"
