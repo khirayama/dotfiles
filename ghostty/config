@@ -1,4 +1,3 @@
 # Ghostty settings. Linked to ~/.config/ghostty/config by setup.sh.
-# Add options here, e.g.:
-# font-size = 14
-# theme = dark
+mouse-reporting = true
+font-size = 16
