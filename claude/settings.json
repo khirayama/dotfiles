@@ -1,5 +1,42 @@
 {
+  "permissions": {
+    "deny": [
+      "Read(./.env)",
+      "Read(./.env.*)",
+      "Read(./secrets/**)"
+    ],
+    "ask": [
+      "Bash(rm -rf *)",
+      "Bash(sudo rm -rf *)",
+      "Bash(chmod -R 777 *)",
+      "Bash(chown -R *)",
+      "Bash(dd *)",
+      "Bash(mkfs *)",
+      "Bash(shutdown *)",
+      "Bash(reboot *)",
+      "Bash(init 0)",
+      "Bash(init 6)"
+    ],
+    "defaultMode": "default"
+  },
   "model": "haiku",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "rtk hook claude"
+          }
+        ]
+      }
+    ]
+  },
+  "statusLine": {
+    "type": "command",
+    "command": "sh \"$HOME/.claude/statusline-command.sh\""
+  },
   "enabledPlugins": {
     "superpowers@claude-plugins-official": false,
     "swift-lsp@claude-plugins-official": true,
@@ -14,10 +51,6 @@
     }
   },
   "language": "Japanese",
-  "statusLine": {
-    "type": "command",
-    "command": "sh \"$HOME/.claude/statusline-command.sh\""
-  },
   "effortLevel": "high",
   "modelSettings": {
     "claude-haiku-5-5": {
@@ -64,38 +97,5 @@
   "editorMode": "normal",
   "autoCompactEnabled": true,
   "remoteControlAtStartup": true,
-  "agentPushNotifEnabled": false,
-  "permissions": {
-    "deny": [
-      "Read(./.env)",
-      "Read(./.env.*)",
-      "Read(./secrets/**)"
-    ],
-    "ask": [
-      "Bash(rm -rf *)",
-      "Bash(sudo rm -rf *)",
-      "Bash(chmod -R 777 *)",
-      "Bash(chown -R *)",
-      "Bash(dd *)",
-      "Bash(mkfs *)",
-      "Bash(shutdown *)",
-      "Bash(reboot *)",
-      "Bash(init 0)",
-      "Bash(init 6)"
-    ],
-    "defaultMode": "default"
-  },
-  "hooks": {
-    "PreToolUse": [
-      {
-        "matcher": "Bash",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "rtk hook claude"
-          }
-        ]
-      }
-    ]
-  }
+  "agentPushNotifEnabled": false
 }
