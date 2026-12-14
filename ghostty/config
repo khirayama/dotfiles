@@ -1,3 +1,5 @@
 # Ghostty settings. Linked to ~/.config/ghostty/config by setup.sh.
 mouse-reporting = true
 font-size = 16
+desktop-notifications = true
+bell-features = system,attention,title
