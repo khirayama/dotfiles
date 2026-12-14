@@ -95,7 +95,8 @@ let g:prettier#filetype_ignore = ['markdown']
 " --- statusline ---
 set statusline=%f\ L:%l/%L\ E:%{lsp#get_buffer_diagnostics_counts().error}\ W:%{lsp#get_buffer_diagnostics_counts().warning}\ I:%{lsp#get_buffer_diagnostics_counts().information}\ H:%{lsp#get_buffer_diagnostics_counts().hint}
 
-if !empty($SSH_TTY) || !empty($HERDR_ENV)
+" osc52 プラグインが未インストールなら、packadd! が E919 で失敗するためスキップする
+if (!empty($SSH_TTY) || !empty($HERDR_ENV)) && !empty(globpath(&packpath, 'pack/*/opt/osc52', 0, 1))
   let g:osc52_force_avail = 1
   let g:osc52_disable_paste = 1
   packadd! osc52
