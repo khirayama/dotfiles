@@ -95,18 +95,16 @@ let g:prettier#filetype_ignore = ['markdown']
 " --- statusline ---
 set statusline=%f\ L:%l/%L\ E:%{lsp#get_buffer_diagnostics_counts().error}\ W:%{lsp#get_buffer_diagnostics_counts().warning}\ I:%{lsp#get_buffer_diagnostics_counts().information}\ H:%{lsp#get_buffer_diagnostics_counts().hint}
 
-" osc52 プラグインが未インストールなら、packadd! が E919 で失敗するためスキップする
-if (!empty($SSH_TTY) || !empty($HERDR_ENV)) && !empty(globpath(&packpath, 'pack/*/opt/osc52', 0, 1))
-  let g:osc52_force_avail = 1
-  let g:osc52_disable_paste = 1
-  packadd! osc52
+" SSH/herdr 経由では、ヤンク内容を OSC 52 でターミナル (手元のクリップボード) に送る (プラグイン不要)
+function! Osc52Copy(lines, regtype)
+  let text = join(a:lines, "\n") . (a:regtype ==# 'V' ? "\n" : '')
+  let b64 = substitute(system('base64 | tr -d "\n"', text), '\s', '', 'g')
+  call writefile(["\e]52;c;" . b64 . "\x07"], '/dev/tty', 'b')
+endfunction
 
-  autocmd VimEnter * ++once set clipmethod=osc52 clipboard=
-
+if !empty($SSH_TTY) || !empty($HERDR_ENV)
   augroup Osc52Yank
     autocmd!
-    autocmd TextYankPost * if v:event.operator ==# 'y'
-      \ | call setreg('+', v:event.regcontents, v:event.regtype)
-      \ | endif
+    autocmd TextYankPost * if v:event.operator ==# 'y' | call Osc52Copy(v:event.regcontents, v:event.regtype) | endif
   augroup END
 endif
